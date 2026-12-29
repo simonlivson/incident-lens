@@ -20,7 +20,7 @@ TEAM_LABELS = ["sig/node", "sig/api-machinery", "sig/storage", "sig/network", "s
 
 REPO = "kubernetes/kubernetes"
 ISSUES_URL = f"https://api.github.com/repos/{REPO}/issues"
-PAGES_PER_TEAM = 5  # 5 pages x 100 issues = up to 500 issues per team
+PAGES_PER_TEAM = 20  # 20 pages x 100 issues = up to 2,000 issues per team
 OUTPUT_FILE = Path("data/raw/issues.jsonl")
 
 # Read GITHUB_TOKEN from the .env file, so the token is never written in the code
