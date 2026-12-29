@@ -1,0 +1,11 @@
+# Downloaded issue text stays local (only IDs go public)
+data/raw/
+
+# Secrets (GitHub token)
+.env
+
+# Python clutter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
