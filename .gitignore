@@ -1,5 +1,6 @@
 # Downloaded issue text stays local (only IDs go public)
 data/raw/
+data/processed/
 
 # Secrets (GitHub token)
 .env
