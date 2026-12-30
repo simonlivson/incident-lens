@@ -1,0 +1,4 @@
+epoch,train_loss,validation_accuracy,validation_macro_f1,kept
+1,0.762,0.8499,0.8434,False
+2,0.3086,0.8741,0.8655,False
+3,0.1998,0.8862,0.8811,True
