@@ -1,0 +1,6 @@
+measure,issues
+same_prediction,364
+both_correct,348
+only_baseline_correct,25
+only_distilbert_correct,18
+both_wrong,22

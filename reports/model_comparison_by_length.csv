@@ -1,0 +1,3 @@
+group,issues,baseline_correct,distilbert_correct,baseline_accuracy,distilbert_accuracy
+up to 256 tokens,74,66,65,0.8919,0.8784
+over 256 tokens,339,307,301,0.9056,0.8879

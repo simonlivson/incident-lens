@@ -1,0 +1,9 @@
+measure,Baseline,DistilBERT
+correct,373.0,366.0
+accuracy,0.9031,0.8862
+macro_f1,0.9005,0.8811
+f1_sig/api-machinery,0.8857,0.8169
+f1_sig/cli,0.8859,0.9167
+f1_sig/network,0.9244,0.9231
+f1_sig/node,0.8951,0.8451
+f1_sig/storage,0.9112,0.904
