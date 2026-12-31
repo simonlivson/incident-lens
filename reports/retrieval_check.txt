@@ -1,0 +1,56 @@
+Question 1: My Pod stays stuck in Pending and never starts. How do I find out why?
+  1. score 0.7146 | chunk 8 | Debug Pods
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+     Debug Pods. restarts? Continue debugging depending on the state of the pods. My pod stays pending If a Pod is stuck in Pending it means that it can not be scheduled onto a node. Generally this is because there are insufficient resources of one type or another that prevent scheduling. Look at the out...
+  2. score 0.6936 | chunk 7 | Debug Pods
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+     Debug Pods. This guide is to help users debug applications that are deployed into Kubernetes and not behaving correctly. This is not a guide for people who want to debug their cluster. For that you should check out this guide. Diagnosing the problem The first step in troubleshooting is triage. What ...
+  3. score 0.6747 | chunk 10 | Debug Pods
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+     Debug Pods. For example, if you use Docker on your PC, run docker pull <image>. My pod stays terminating If a Pod is stuck in the Terminating state, it means that a deletion has been issued for the Pod, but the control plane is unable to delete the Pod object. This typically happens if the Pod has a...
+
+Question 2: How do I find out why a container exited or crashed?
+  1. score 0.6277 | chunk 115 | Debug Init Containers
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/
+     Debug Init Containers. <init-container-1>: Container ID: ... ... State: Terminated Reason: Completed Exit Code: 0 Started: ... Finished: ... Ready: True Restart Count: 0 ... <init-container-2>: Container ID: ... ... State: Waiting Reason: CrashLoopBackOff Last State: Terminated Reason: Error Exit Co...
+  2. score 0.6127 | chunk 38 | Debug Running Pods
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+     Debug Running Pods. restartCount: 0 started: true state: running: startedAt: "2022-02-17T21:51:05Z" hostIP: 192.168.0.113 phase: Running podIP: 10.88.0.3 podIPs: - ip: 10.88.0.3 - ip: 2001:db8::1 qosClass: Guaranteed startTime: "2022-02-17T21:51:01Z" Examining pod logs First, look at the logs of the...
+  3. score 0.5923 | chunk 25 | Debug Running Pods
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+     Debug Running Pods. container does not have a readiness probe configured; the container is assumed to be ready if no readiness probe is configured.) Restart Count tells you how many times the container has been restarted; this information can be useful for detecting crash loops in containers that ar...
+
+Question 3: I created a Service but I cannot connect to my application. What should I check?
+  1. score 0.4060 | chunk 74 | Debug Services
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+     Debug Services. kube-dns.kube-system.svc.cluster.local Name: hostnames.default Address 1: 10.0.1.175 hostnames.default.svc.cluster.local If this works, you'll need to adjust your app to use a cross-namespace name, or run your app and Service in the same Namespace. If this still fails, try a fully-qu...
+  2. score 0.4006 | chunk 70 | Debug Services
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+     Debug Services. be healthy or might not be listening on the port you think they are. You might find kubectl logs to be useful for seeing what is happening, or perhaps you need to kubectl exec directly into your Pods and debug from there. Assuming everything has gone to plan so far, you can start to ...
+  3. score 0.3984 | chunk 81 | Debug Services
+     https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+     Debug Services. "labels": { "app": "hostnames" } }, "spec": { "ports": [ { "name": "default", "protocol": "TCP", "port": 80, "targetPort": 9376, "nodePort": 0 } ], "selector": { "app": "hostnames" }, "clusterIP": "10.0.1.175", "type": "ClusterIP", "sessionAffinity": "None" }, "status": { "loadBalanc...
+
+Question 4: How do I inspect the containers directly on a node with crictl?
+  1. score 0.5729 | chunk 155 | Debugging Kubernetes nodes with crictl
+     https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+     Debugging Kubernetes nodes with crictl. Feature state: Stable since Kubernetes v1.11 crictl is a command-line interface for CRI-compatible container runtimes. You can use it to inspect and debug container runtimes and applications on a Kubernetes node. crictl and its source are hosted in the cri-too...
+  2. score 0.5516 | chunk 162 | Debugging Kubernetes nodes with crictl
+     https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+     Debugging Kubernetes nodes with crictl. sha256:da86e6ba6ca197bf6bc5e9d900febd906b133eaa4750e6bed647b0fbe50ed43e sha256:cd5239a0906a6ccf0562354852fae04bc5b52d72a2aff9a871ddb6bd57553569 List containers List all containers: crictl ps -a The output is similar to this: CONTAINER ID IMAGE CREATED STATE NA...
+  3. score 0.5214 | chunk 156 | Debugging Kubernetes nodes with crictl
+     https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/
+     Debugging Kubernetes nodes with crictl. General usage The crictl command has several subcommands and runtime flags. Use crictl help or crictl <subcommand> help for more details. You can set the endpoint for crictl by doing one of the following: Set the --runtime-endpoint and --image-endpoint flags. ...
+
+Question 5: kubectl keeps losing its connection or returning errors. How can I see more details?
+  1. score 0.7676 | chunk 154 | Troubleshooting kubectl
+     https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/
+     Troubleshooting kubectl. If you have used such helpers and are facing connectivity issues, ensure that the necessary configurations are still present. Check kubectl configuration for authentication details: kubectl config view If you previously used a helper tool (for example, kubectl-oidc-login), e...
+  2. score 0.7149 | chunk 5 | Monitoring, Logging, and Debugging
+     https://kubernetes.io/docs/tasks/debug/
+     Monitoring, Logging, and Debugging. Forum You're welcome to join the official Kubernetes Forum: discuss.kubernetes.io. Bugs and feature requests If you have what looks like a bug, or you would like to make a feature request, please use the GitHub issue tracking system. Before you file an issue, plea...
+  3. score 0.6993 | chunk 145 | Troubleshooting kubectl
+     https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/
+     Troubleshooting kubectl. This documentation is about investigating and diagnosing kubectl related issues. If you encounter issues accessing kubectl or connecting to your cluster, this document outlines various common scenarios and potential solutions to help identify and address the likely cause. Be...
+
+Source: Kubernetes documentation by The Kubernetes Authors, CC BY 4.0; text cleaned and split into chunks.
