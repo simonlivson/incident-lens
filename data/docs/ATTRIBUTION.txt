@@ -1,0 +1,1 @@
+Kubernetes documentation, copyright The Kubernetes Authors. Distributed under CC BY 4.0. Source pages are listed in troubleshooting_docs.jsonl. Stage 1 keeps the main article text, including the page feedback footer, which the cleaning stage removes.
