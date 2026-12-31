@@ -6,3 +6,5 @@ matplotlib==3.11.2
 seaborn==0.13.2
 torch==2.16.0
 transformers==5.27.1
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0
