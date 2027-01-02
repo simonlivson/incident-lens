@@ -66,20 +66,21 @@ def clean_issue_text(title, body):
     return text.strip()
 
 
-issues = pd.read_json(RAW_FILE, lines=True)
-raw_text = issues["title"] + "\n" + issues["body"]
+if __name__ == "__main__":  # I clean the saved file only when I run this script directly
+    issues = pd.read_json(RAW_FILE, lines=True)
+    raw_text = issues["title"] + "\n" + issues["body"]
 
-issues["text"] = [clean_issue_text(title, body) for title, body in zip(issues["title"], issues["body"])]
+    issues["text"] = [clean_issue_text(title, body) for title, body in zip(issues["title"], issues["body"])]
 
-# Visible checks: leakage before and after, and how much shorter the texts got
-mentions_before = raw_text.apply(lambda t: bool(TEAM_MENTION.search(t))).sum()
-mentions_after = issues["text"].apply(lambda t: bool(TEAM_MENTION.search(t))).sum()
-print(f"Issues that name a team in their text: before {mentions_before}, after {mentions_after}")
-print(f"Median text length in characters: before {raw_text.str.len().median():.0f}, after {issues['text'].str.len().median():.0f}")
-print(f"Issues with empty text after cleaning: {(issues['text'] == '').sum()}")
-print("\nExample, first 400 characters after cleaning:")
-print(issues["text"].iloc[0][:400])
+    # Visible checks: leakage before and after, and how much shorter the texts got
+    mentions_before = raw_text.apply(lambda t: bool(TEAM_MENTION.search(t))).sum()
+    mentions_after = issues["text"].apply(lambda t: bool(TEAM_MENTION.search(t))).sum()
+    print(f"Issues that name a team in their text: before {mentions_before}, after {mentions_after}")
+    print(f"Median text length in characters: before {raw_text.str.len().median():.0f}, after {issues['text'].str.len().median():.0f}")
+    print(f"Issues with empty text after cleaning: {(issues['text'] == '').sum()}")
+    print("\nExample, first 400 characters after cleaning:")
+    print(issues["text"].iloc[0][:400])
 
-CLEAN_FILE.parent.mkdir(parents=True, exist_ok=True)
-issues[["issue_number", "team", "text"]].to_json(CLEAN_FILE, orient="records", lines=True, force_ascii=False)
-print(f"\nSaved {len(issues)} cleaned issues to {CLEAN_FILE}")
+    CLEAN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    issues[["issue_number", "team", "text"]].to_json(CLEAN_FILE, orient="records", lines=True, force_ascii=False)
+    print(f"\nSaved {len(issues)} cleaned issues to {CLEAN_FILE}")
