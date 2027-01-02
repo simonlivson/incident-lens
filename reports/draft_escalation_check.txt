@@ -1,0 +1,93 @@
+I read the locked cutoff 0.9 from config/confidence_gate.json.
+Starting at classify, then retrieve, then draft or escalate.
+
+Made-up incident 1: Pod stays in Pending
+{
+  "status": "escalated",
+  "classifier": "TF-IDF + Logistic Regression",
+  "predicted_team": "sig/node",
+  "routed_team": null,
+  "confidence": 0.538,
+  "cutoff": 0.9,
+  "sources": [
+    {
+      "chunk_id": 8,
+      "title": "Debug Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+      "similarity": 0.7185
+    },
+    {
+      "chunk_id": 7,
+      "title": "Debug Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/",
+      "similarity": 0.6989
+    },
+    {
+      "chunk_id": 25,
+      "title": "Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "similarity": 0.6885
+    }
+  ],
+  "draft": null,
+  "escalation_reason": "low_confidence"
+}
+Conclusion: status escalated, predicted sig/node, confidence 0.5380.
+
+Made-up incident 2: PersistentVolumeClaim is not bound
+{
+  "status": "drafted",
+  "classifier": "TF-IDF + Logistic Regression",
+  "predicted_team": "sig/storage",
+  "routed_team": "sig/storage",
+  "confidence": 1.0,
+  "cutoff": 0.9,
+  "sources": [
+    {
+      "chunk_id": 64,
+      "title": "Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "similarity": 0.4592
+    },
+    {
+      "chunk_id": 48,
+      "title": "Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "similarity": 0.4396
+    },
+    {
+      "chunk_id": 53,
+      "title": "Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "similarity": 0.4363
+    }
+  ],
+  "draft": {
+    "summary": "PersistentVolumeClaim remains unbound, preventing the PersistentVolume from being attached or mounted to the Pod.",
+    "next_steps": [
+      "Inspect the Pod's state and configuration using kubectl get pod to verify environment variables and security contexts.",
+      "Check the Pod's status and mounts to identify if the volume is recognized or if the Pod is stuck in a non-ready state.",
+      "Use kubectl debug to create a copy of the Pod or add an ephemeral container to troubleshoot the volume mounting issue in a controlled environment."
+    ],
+    "cited_chunk_ids": [
+      64,
+      48,
+      53
+    ]
+  },
+  "escalation_reason": null
+}
+Conclusion: status drafted, predicted sig/storage, confidence 1.0000.
+
+Validation issue 122418 (true team sig/api-machinery): status escalated, predicted sig/node, confidence 0.3136, reason low_confidence.
+Validation issue 121623 (true team sig/api-machinery): status escalated, predicted sig/api-machinery, confidence 0.3865, reason low_confidence.
+Validation issue 132805 (true team sig/api-machinery): status escalated, predicted sig/api-machinery, confidence 0.4107, reason low_confidence.
+Validation issue 76957 (true team sig/cli): status drafted, predicted sig/cli, confidence 0.9999, reason None.
+Validation issue 90047 (true team sig/network): status drafted, predicted sig/network, confidence 0.9962, reason None.
+Validation issue 125604 (true team sig/api-machinery): status drafted, predicted sig/node, confidence 0.9930, reason None.
+The full results of the validation issues, with their text, are in data/processed/draft_escalation_check_full.txt, which stays local.
+
+Confidence exactly equal to the cutoff (0.5380): status drafted
+Invalid language-model output (simulated): status escalated, reason invalid_language_model_output
+Failed language-model call (simulated): status escalated, reason language_model_call_failed
+Empty incident check: The incident is empty after cleaning.
