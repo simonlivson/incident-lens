@@ -1,0 +1,16 @@
+{
+  "classifier": "TF-IDF + Logistic Regression",
+  "cutoff": 0.9,
+  "rule": "I chose 0.90 after reviewing the validation cutoff table.",
+  "validation": {
+    "passed": 343,
+    "passed_share": 0.8305,
+    "escalated": 70,
+    "escalation_rate": 0.1695,
+    "wrong_caught": 28,
+    "wrong_passed": 12,
+    "pass_through_accuracy": 0.965,
+    "pass_through_macro_f1": 0.9645,
+    "issues": 413
+  }
+}

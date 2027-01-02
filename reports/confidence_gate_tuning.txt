@@ -1,0 +1,35 @@
+Validation issues: 413. Test set not used.
+Correct: 373/413, accuracy 0.9031, macro-F1 0.9005
+Same as my Day 2 validation result (373/413, macro-F1 0.9005): True
+Confidence ranges from 0.3136 to 1.0000.
+
+Cutoff table on validation (a case passes when confidence >= cutoff):
+cutoff passed  passed% escal.  escal.% wrong caught wrong passed  pass acc pass macro-F1
+  0.30    413   1.0000      0   0.0000            0           40    0.9031        0.9005
+  0.35    412   0.9976      1   0.0024            1           39    0.9053        0.9030
+  0.40    411   0.9952      2   0.0048            1           39    0.9051        0.9027
+  0.45    409   0.9903      4   0.0097            2           38    0.9071        0.9045
+  0.50    404   0.9782      9   0.0218            5           35    0.9134        0.9115
+  0.55    397   0.9613     16   0.0387            7           33    0.9169        0.9146
+  0.60    387   0.9370     26   0.0630           11           29    0.9251        0.9229
+  0.65    382   0.9249     31   0.0751           12           28    0.9267        0.9243
+  0.70    379   0.9177     34   0.0823           13           27    0.9288        0.9265
+  0.75    370   0.8959     43   0.1041           15           25    0.9324        0.9307
+  0.80    366   0.8862     47   0.1138           18           22    0.9399        0.9390
+  0.85    355   0.8596     58   0.1404           22           18    0.9493        0.9494
+  0.90    343   0.8305     70   0.1695           28           12    0.9650        0.9645
+  0.95    317   0.7676     96   0.2324           31            9    0.9716        0.9713
+
+With no escalation, 413/413 issues pass and 373 are correct: pass-through accuracy 0.9031, which is already at least 85%.
+Using that target alone would never escalate an issue, so I picked a stricter cutoff from the table.
+
+I chose 0.90 after reviewing the validation cutoff table.
+Locked cutoff: 0.90
+Passed: 343/413 (83.1%).
+Escalated: 70/413 (16.9%).
+Wrong predictions caught: 28 of 40. Wrong predictions that still passed: 12.
+Pass-through accuracy: 0.9650. Pass-through macro-F1: 0.9645.
+Saved config/confidence_gate.json
+
+Saved data/processed/validation_confidence.csv, reports/confidence_gate.csv and reports/figures/confidence_gate.png
+Test set not used.
